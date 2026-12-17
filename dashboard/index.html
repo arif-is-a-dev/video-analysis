@@ -1,0 +1,357 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.kd{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-xl)}
+.kd h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.kd h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.kd .sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:var(--cds-gap-xs) 0 0}
+.kd .lead{font-size:var(--cds-font-size-body);margin:var(--cds-gap-sm) 0 0;max-width:70ch}
+.kd .lead b{font-variant-numeric:tabular-nums}
+.kd .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--cds-gap-md)}
+.kd .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);position:relative;min-width:0}
+.kd .tile .lab{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.kd .tile .big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;margin-top:var(--cds-gap-xs)}
+.kd .tile .cmp{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:var(--cds-gap-xs)}
+.kd .tile .cmp b{color:var(--color-bad);font-weight:var(--cds-font-weight-medium)}
+.kd .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:var(--cds-gap-md)}
+.kd .chart{min-height:300px;position:relative}
+.kd .chart svg{display:block;width:100%}
+.kd .chart text{font-size:var(--cds-font-size-caption);fill:var(--cds-text-secondary)}
+.kd .chart .vl{fill:var(--color-fg)}
+.kd .legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:var(--cds-gap-xs) 0}
+.kd .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.kd .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:var(--cds-pad-sm);font-size:var(--cds-font-size-caption);max-width:260px;z-index:5}
+.kd .tw{overflow-x:auto}
+.kd table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.kd th,.kd td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.kd th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);white-space:nowrap}
+.kd td.n,.kd th.n{text-align:right;white-space:nowrap}
+.kd tr.nc td{background:color-mix(in srgb,var(--color-warn) 12%,transparent)}
+.kd .row{display:flex;justify-content:space-between;align-items:center;gap:var(--cds-gap-md);flex-wrap:wrap}
+.kd .err{color:var(--color-bad);font-size:var(--cds-font-size-caption)}
+.kd details summary{cursor:pointer;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.kd details p{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);max-width:90ch}
+.kd a{color:inherit}
+</style>
+<div class="kd" lang="id">
+<header id="judul" data-read lang="id">
+  <h1>Top video kaos: kompetitor vs No Code</h1>
+  <p class="sub">Kalodata, 30 hari (12 Nov – 11 Des 2026). Hanya video yang produknya kaos (kategori T-shirts).</p>
+  <p class="lead">Median views top video kaos kompetitor <b data-draw="lead-comp" data-source="brands" data-field="median_views" data-where="brand=Rata-rata%203%20kompetitor">—</b>, sedangkan No Code <b data-draw="lead-nc" data-source="brands" data-field="median_views" data-where="brand=No%20Code">—</b>. Selisihnya ada di distribusi (iklan &amp; jumlah kreator), bukan di harga.</p>
+</header>
+
+<section class="tiles" id="kpi">
+  <div class="card tile" id="kpi-views" data-embeddable>
+    <div class="lab">Median views per video</div>
+    <div class="big" data-draw="k-views-nc" data-source="brands" data-field="median_views" data-where="brand=No%20Code">—</div>
+    <div class="cmp">No Code · kompetitor <b data-draw="k-views-c" data-source="brands" data-field="median_views" data-where="brand=Rata-rata%203%20kompetitor">—</b></div>
+  </div>
+  <div class="card tile" id="kpi-rev" data-embeddable>
+    <div class="lab">Omzet rata-rata per top video</div>
+    <div class="big" data-draw="k-rev-nc" data-source="brands" data-field="avg_revenue" data-where="brand=No%20Code">—</div>
+    <div class="cmp">No Code · kompetitor <b data-draw="k-rev-c" data-source="brands" data-field="avg_revenue" data-where="brand=Rata-rata%203%20kompetitor">—</b></div>
+  </div>
+  <div class="card tile" id="kpi-spend" data-embeddable>
+    <div class="lab">Total ad spend top video</div>
+    <div class="big" data-draw="k-sp-nc" data-source="brands" data-field="ad_spend" data-where="brand=No%20Code">—</div>
+    <div class="cmp">No Code · kompetitor <b data-draw="k-sp-c" data-source="brands" data-field="ad_spend" data-where="brand=Rata-rata%203%20kompetitor">—</b> per brand</div>
+  </div>
+  <div class="card tile" id="kpi-aup" data-embeddable>
+    <div class="lab">Harga rata-rata per item</div>
+    <div class="big" data-draw="k-aup-nc" data-source="brands" data-field="avg_unit_price" data-where="brand=No%20Code">—</div>
+    <div class="cmp">No Code · kompetitor <b data-draw="k-aup-c" data-source="brands" data-field="avg_unit_price" data-where="brand=Rata-rata%203%20kompetitor">—</b> (harga bukan masalah)</div>
+  </div>
+</section>
+
+<section class="card" id="tabel-brand" data-embeddable>
+  <h2>Perbandingan metrik per brand</h2>
+  <p class="sub">Dihitung dari top 10 video kaos tiap brand (No Code: 7 video yang menghasilkan omzet).</p>
+  <div class="tw">
+  <table data-source="brands" data-row-key="brand">
+    <thead><tr>
+      <th data-field="brand">Brand</th>
+      <th class="n" data-field="videos">Video</th>
+      <th class="n" data-field="total_revenue">Omzet top video</th>
+      <th class="n" data-field="median_growth">Growth median</th>
+      <th class="n" data-field="market_share">Market share</th>
+      <th class="n" data-field="items">Item terjual</th>
+      <th class="n" data-field="avg_unit_price">Avg unit price</th>
+      <th class="n" data-field="median_views">Median views</th>
+      <th class="n" data-field="conversion">Item / 1rb views</th>
+      <th class="n" data-field="ad_revenue_ratio">Ad revenue ratio</th>
+      <th class="n" data-field="ad_view_ratio">Ad view ratio</th>
+      <th class="n" data-field="ad_spend">Ad spend</th>
+      <th class="n" data-field="roas">ROAS</th>
+      <th class="n" data-field="ads_share">Diiklankan</th>
+      <th class="n" data-field="affiliate_share">Affiliate</th>
+      <th data-field="publish_range">Publish date</th>
+    </tr></thead>
+    <tbody data-draw="brand-table"></tbody>
+  </table>
+  </div>
+</section>
+
+<div class="grid2">
+  <section class="card" id="chart-views" data-embeddable>
+    <h2>Median views per video</h2>
+    <p class="sub">Skala log: tiap garis = 10× lipat.</p>
+    <div class="chart" data-draw="views-chart" data-source="brands"></div>
+  </section>
+  <section class="card" id="chart-scatter" data-embeddable>
+    <h2>Views vs omzet tiap video</h2>
+    <p class="sub">Skala log. Arahkan kursor ke titik untuk detail video.</p>
+    <div class="legend" data-draw="scatter-legend"></div>
+    <div class="chart" data-draw="scatter" data-source="videos"></div>
+  </section>
+</div>
+
+<section class="card" id="chart-pemicu" data-embeddable>
+  <h2>Pemicu beli yang dipakai video</h2>
+  <p class="sub">Persentase video yang memakainya (hasil menonton 24 video kaos). Kompetitor = NVM, Joybasic, MyBasic.</p>
+  <div class="legend"><span><i style="background:var(--cds-chart-muted)"></i>Kompetitor</span><span><i data-draw="nc-swatch"></i>No Code</span></div>
+  <div class="chart" data-draw="trigger-chart" data-source="triggers"></div>
+</section>
+
+<section class="card" id="tabel-video" data-embeddable>
+  <div class="row">
+    <h2>Top video kaos</h2>
+    <select class="dash-select" data-draw="brand-pick" aria-label="Brand"></select>
+  </div>
+  <div class="tw">
+  <table data-source="videos" data-row-key="kalodata_url">
+    <thead><tr>
+      <th data-field="brand">Brand</th>
+      <th class="n" data-field="rank">#</th>
+      <th data-field="creator">Kreator</th>
+      <th data-field="angle">Angle konten</th>
+      <th data-field="publish_date">Publish</th>
+      <th class="n" data-field="views_30d">Views</th>
+      <th class="n" data-field="items_30d">Item</th>
+      <th class="n" data-field="revenue_30d">Omzet</th>
+      <th class="n" data-field="growth_rate">Growth</th>
+      <th class="n" data-field="market_share">Share</th>
+      <th class="n" data-field="avg_unit_price">AUP</th>
+      <th class="n" data-field="ad_revenue_ratio">Ad rev</th>
+      <th class="n" data-field="ad_view_ratio">Ad view</th>
+      <th class="n" data-field="ad_spend_30d">Ad spend</th>
+      <th class="n" data-field="roas_30d">ROAS</th>
+      <th data-field="kalodata_url">Link</th>
+    </tr></thead>
+    <tbody data-draw="video-table"></tbody>
+  </table>
+  </div>
+</section>
+
+<section class="card" id="tabel-hook" data-embeddable>
+  <h2>Hook 3 detik pertama &amp; kenapa meyakinkan</h2>
+  <p class="sub">Contoh dari video yang ditonton. Baris kuning = No Code.</p>
+  <div class="tw">
+  <table data-source="hooks" data-row-key="kalodata_url">
+    <thead><tr>
+      <th data-field="brand">Brand</th>
+      <th data-field="creator">Kreator</th>
+      <th class="n" data-field="items_30d">Item</th>
+      <th data-field="hook_3s">Hook 3 detik pertama</th>
+      <th data-field="why">Kenapa meyakinkan / tidak</th>
+    </tr></thead>
+    <tbody data-draw="hook-table"></tbody>
+  </table>
+  </div>
+</section>
+
+<details id="definisi">
+  <summary>Definisi metrik</summary>
+  <p>Growth = omzet per hari 7 hari terakhir dibanding 23 hari sebelumnya (−100% = tidak ada penjualan 7 hari terakhir). Market share = omzet video ÷ omzet kaos toko 30 hari. Avg unit price = omzet ÷ item. Ad revenue ratio / ad view ratio = porsi omzet / views dari iklan (Kalodata menulis "&gt;90%", dicatat 90%). ROAS = omzet iklan ÷ biaya iklan; rata-rata hanya dari video yang diiklankan. Cottonink dan Erigo tidak masuk karena tidak ada video kaos yang menghasilkan omzet dalam 30 hari.</p>
+</details>
+</div>
+
+<script>
+(function(){
+  const num = v => (v === '' || v == null) ? null : +v;
+  const COMP = ['No Void Minds','Joybasic','MyBasic'];
+  const ORDER = [...COMP,'No Code'];
+  const med = a => { a = a.filter(x => x != null && !isNaN(x)).sort((x,y)=>x-y); if(!a.length) return null; const m=a.length>>1; return a.length%2?a[m]:(a[m-1]+a[m])/2; };
+  const avg = a => { a = a.filter(x => x != null && !isNaN(x)); return a.length ? a.reduce((s,x)=>s+x,0)/a.length : null; };
+
+  dash.calc('brands', {
+    title: 'Metrik per brand',
+    description: 'Ringkasan top video kaos per brand, plus rata-rata 3 kompetitor.',
+    inputs: ['videos'],
+    fn: (videos) => {
+      const row = (brand, R) => {
+        const rev = R.map(r=>num(r.revenue_30d)), items = R.map(r=>num(r.items_30d)), views = R.map(r=>num(r.views_30d));
+        const ad = R.filter(r=>num(r.roas_30d)>0);
+        const totRev = d3.sum(rev), totItems = d3.sum(items);
+        const dates = R.map(r=>r.publish_date).filter(Boolean).sort();
+        return {brand, videos: R.length, total_revenue: totRev, avg_revenue: totRev/R.length,
+          median_growth: med(R.map(r=>num(r.growth_rate))), market_share: totRev/num(R[0].shop_kaos_revenue_30d),
+          items: totItems, avg_unit_price: totItems ? totRev/totItems : null, median_views: med(views),
+          conversion: d3.sum(views) ? totItems/d3.sum(views)*1000 : null,
+          ad_revenue_ratio: avg(R.map(r=>num(r.ad_revenue_ratio))), ad_view_ratio: avg(R.map(r=>num(r.ad_view_ratio))),
+          ad_spend: d3.sum(R.map(r=>num(r.ad_spend_30d))), roas: avg(ad.map(r=>num(r.roas_30d))),
+          ads_share: ad.length/R.length, affiliate_share: R.filter(r=>String(r.account_type).startsWith('Affiliate')).length/R.length,
+          publish_range: dates.length ? dates[0] + ' s/d ' + dates[dates.length-1] : ''};
+      };
+      const out = ORDER.map(b => row(b, videos.filter(r=>r.brand===b))).filter(r=>r.videos);
+      const C = out.filter(r=>COMP.includes(r.brand));
+      const k = {brand:'Rata-rata 3 kompetitor'};
+      for (const f of ['videos','total_revenue','avg_revenue','median_growth','market_share','items','avg_unit_price','median_views','conversion','ad_revenue_ratio','ad_view_ratio','ad_spend','roas','ads_share','affiliate_share']) k[f] = avg(C.map(r=>r[f]));
+      k.publish_range = '';
+      out.splice(3,0,k);
+      return out;
+    }
+  });
+
+  const TRIG = [['hook','Hook kuat ≤3 detik'],['face_talk','Wajah tampil & bicara'],['try_on','Dipakai di badan'],['closeup','Close-up bahan/detail'],['text','Teks/subtitle'],['price_promo','Harga/promo/bundle'],['comparison','Perbandingan warna/before-after'],['cta','CTA keranjang/LIVE'],['production','Produksi rapi'],['ads','Diiklankan']];
+  dash.calc('triggers', {
+    title: 'Pemicu beli: kompetitor vs No Code',
+    description: 'Persentase video yang memakai tiap pemicu beli, dari pengamatan video.',
+    inputs: ['hooks'],
+    fn: (hooks) => {
+      const C = hooks.filter(r=>r.brand!=='No Code'), N = hooks.filter(r=>r.brand==='No Code');
+      return TRIG.map(([k,label]) => { const c = C.length ? d3.sum(C,r=>+r[k])/C.length : null, n = N.length ? d3.sum(N,r=>+r[k])/N.length : null; return {trigger: label, kompetitor: c, no_code: n, gap: c - n}; });
+    }
+  });
+
+  window.kdFmt = {
+    rp: v => v==null?'—':(Math.abs(v)>=1e9?'Rp'+d3.format('.2~f')(v/1e9).replace('.',',')+' M':Math.abs(v)>=1e6?'Rp'+d3.format('.1~f')(v/1e6).replace('.',',')+' jt':Math.abs(v)>=1e3?'Rp'+d3.format('.0f')(v/1e3)+' rb':'Rp'+d3.format('.0f')(v)),
+    n: v => v==null?'—':(v>=1e6?d3.format('.2~f')(v/1e6).replace('.',',')+' jt':v>=1e4?d3.format('.0f')(v/1e3)+' rb':d3.format(',.0f')(v).replace(/,/g,'.')),
+    pct: v => v==null||isNaN(v)?'—':d3.format('.0%')(v),
+    pct1: v => v==null||isNaN(v)?'—':d3.format('.1%')(v).replace('.',','),
+    sgn: v => v==null||isNaN(v)?'—':(v>0?'+':'')+d3.format('.0%')(v),
+    dec: v => v==null||isNaN(v)?'—':d3.format('.2f')(v).replace('.',','),
+    COMP, ORDER, num
+  };
+})();
+</script>
+
+<script>
+(function(){
+  const F = window.kdFmt;
+  const brandRow = (b) => { const s = dash.data('brands'); return s.status==='ok' ? s.data.find(r=>r.brand===b) : null; };
+  const pair = (name, field, b, fmt) => dash.draw(name, el => { const r = brandRow(b); el.textContent = r ? fmt(r[field]) : '—'; });
+  const C = 'Rata-rata 3 kompetitor', N = 'No Code';
+  pair('lead-comp','median_views',C,F.n); pair('lead-nc','median_views',N,F.n);
+  pair('k-views-nc','median_views',N,F.n); pair('k-views-c','median_views',C,F.n);
+  pair('k-rev-nc','avg_revenue',N,F.rp); pair('k-rev-c','avg_revenue',C,F.rp);
+  pair('k-sp-nc','ad_spend',N,F.rp); pair('k-sp-c','ad_spend',C,F.rp);
+  pair('k-aup-nc','avg_unit_price',N,F.rp); pair('k-aup-c','avg_unit_price',C,F.rp);
+
+  const colorOf = b => b==='No Code' ? dash.colors[0] : dash.colors[F.COMP.indexOf(b)+1];
+  dash.draw('nc-swatch', el => { el.style.background = dash.colors[0]; });
+
+  // brand table
+  dash.draw('brand-table', tb => {
+    const s = dash.data('brands');
+    tb.replaceChildren();
+    if (s.status==='error') { const tr=tb.insertRow(); const td=tr.insertCell(); td.colSpan=16; td.className='err'; td.textContent='Data gagal dimuat.'; return; }
+    if (s.status!=='ok') return;
+    const cols = [['brand',v=>v],['videos',v=>d3.format('.0f')(v)],['total_revenue',F.rp],['median_growth',F.sgn],['market_share',F.pct1],['items',F.n],['avg_unit_price',F.rp],['median_views',F.n],['conversion',F.dec],['ad_revenue_ratio',F.pct],['ad_view_ratio',F.pct],['ad_spend',F.rp],['roas',F.dec],['ads_share',F.pct],['affiliate_share',F.pct],['publish_range',v=>v||'']];
+    for (const r of s.data) {
+      const tr = tb.insertRow(); if (r.brand==='No Code') tr.className='nc';
+      if (r.brand.startsWith('Rata')) tr.style.fontStyle='italic';
+      cols.forEach(([k,f],i) => { const td=tr.insertCell(); td.textContent=f(r[k]); if(i>0&&i<15) td.className='n'; });
+    }
+  });
+
+  function tipFor(el){ let t = el.querySelector('.tip'); if(!t){ t=document.createElement('div'); t.className='tip'; t.hidden=true; el.appendChild(t);} return t; }
+
+  // views chart
+  dash.draw('views-chart', el => {
+    const s = dash.data('brands');
+    el.replaceChildren();
+    if (s.status!=='ok') { el.textContent = s.status==='error'?'Data gagal dimuat.':'—'; return; }
+    const rows = s.data.filter(r=>r.brand!=='Rata-rata 3 kompetitor');
+    const W = el.clientWidth || 400, rowH = 46, m = {l:104, r:70, t:8, b:28}, H = m.t+m.b+rows.length*rowH;
+    const svg = d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('role','img').attr('aria-label','Median views per video per brand, skala log');
+    const x = d3.scaleLog().domain([10, 3e6]).range([m.l, W-m.r]);
+    const y = d3.scaleBand().domain(rows.map(r=>r.brand)).range([m.t, H-m.b]).padding(0.3);
+    svg.append('g').selectAll('line').data([10,100,1e3,1e4,1e5,1e6]).join('line').attr('x1',x).attr('x2',x).attr('y1',m.t).attr('y2',H-m.b).style('stroke','var(--cds-chart-grid)');
+    svg.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).tickValues([10,100,1e3,1e4,1e5,1e6]).tickFormat(F.n).tickSize(0)).call(g=>g.select('.domain').remove());
+    svg.append('g').selectAll('text').data(rows).join('text').attr('x',m.l-8).attr('y',r=>y(r.brand)+y.bandwidth()/2).attr('dy','0.35em').attr('text-anchor','end').text(r=>r.brand);
+    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x',m.l).attr('y',r=>y(r.brand)).attr('height',y.bandwidth()).attr('width',r=>Math.max(1,x(Math.max(10,r.median_views))-m.l)).attr('rx',2).style('fill',r=>colorOf(r.brand));
+    svg.append('g').selectAll('text').data(rows).join('text').attr('class','vl').attr('x',r=>x(Math.max(10,r.median_views))+6).attr('y',r=>y(r.brand)+y.bandwidth()/2).attr('dy','0.35em').text(r=>F.n(r.median_views));
+  });
+
+  // scatter legend + chart
+  dash.draw('scatter-legend', el => {
+    el.replaceChildren(...F.ORDER.map(b => { const s=document.createElement('span'); const i=document.createElement('i'); i.style.background=colorOf(b); s.append(i, b); return s; }));
+  });
+  dash.draw('scatter', el => {
+    const s = dash.data('videos');
+    el.replaceChildren();
+    if (s.status!=='ok') { el.textContent = s.status==='error'?'Data gagal dimuat.':'—'; return; }
+    const rows = s.data.filter(r=>+r.views_30d>0 && +r.revenue_30d>0);
+    const W = el.clientWidth || 400, H = 300, m = {l:62, r:16, t:10, b:30};
+    const svg = d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('role','img').attr('aria-label','Sebaran views dan omzet 30 hari per video, skala log');
+    const x = d3.scaleLog().domain([20, 5e6]).range([m.l, W-m.r]).nice();
+    const y = d3.scaleLog().domain([5e4, 1e9]).range([H-m.b, m.t]).nice();
+    const xt = [100,1e3,1e4,1e5,1e6], yt=[1e5,1e6,1e7,1e8,1e9];
+    svg.append('g').selectAll('line').data(yt).join('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y).attr('y2',y).style('stroke','var(--cds-chart-grid)');
+    svg.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).tickValues(xt).tickFormat(F.n).tickSize(0)).call(g=>g.select('.domain').style('stroke','var(--cds-chart-axis)'));
+    svg.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(yt).tickFormat(F.rp).tickSize(0)).call(g=>g.select('.domain').remove());
+    const tip = tipFor(el);
+    svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx',r=>x(+r.views_30d)).attr('cy',r=>y(+r.revenue_30d)).attr('r',r=>r.brand==='No Code'?6:5)
+      .style('fill',r=>colorOf(r.brand)).style('fill-opacity',0.85).style('stroke','var(--color-bg)')
+      .on('pointerenter pointermove', (ev,r) => { tip.hidden=false; tip.textContent=`${r.brand} · ${r.creator}\n${F.n(+r.views_30d)} views · ${F.n(+r.items_30d)} item · ${F.rp(+r.revenue_30d)}`; tip.style.whiteSpace='pre-line'; const [px,py]=d3.pointer(ev,el); tip.style.left=Math.min(px+12, el.clientWidth-200)+'px'; tip.style.top=(py+12)+'px'; })
+      .on('pointerleave', () => { tip.hidden=true; });
+  });
+
+  // trigger chart
+  dash.draw('trigger-chart', el => {
+    const s = dash.data('triggers');
+    el.replaceChildren();
+    if (s.status!=='ok') { el.textContent = s.status==='error'?'Data gagal dimuat.':'—'; return; }
+    const rows = s.data, W = el.clientWidth || 600, rowH = 40, m = {l: W<500?150:210, r:48, t:4, b:24}, H = m.t+m.b+rows.length*rowH;
+    const svg = d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('role','img').attr('aria-label','Persentase video yang memakai tiap pemicu beli, kompetitor dibanding No Code');
+    const x = d3.scaleLinear().domain([0,1]).range([m.l, W-m.r]);
+    const y = d3.scaleBand().domain(rows.map(r=>r.trigger)).range([m.t,H-m.b]).padding(0.18);
+    svg.append('g').selectAll('line').data([0,.25,.5,.75,1]).join('line').attr('x1',x).attr('x2',x).attr('y1',m.t).attr('y2',H-m.b).style('stroke','var(--cds-chart-grid)');
+    svg.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).tickValues([0,.5,1]).tickFormat(d3.format('.0%')).tickSize(0)).call(g=>g.select('.domain').remove());
+    svg.append('g').selectAll('text').data(rows).join('text').attr('x',m.l-8).attr('y',r=>y(r.trigger)+y.bandwidth()/2).attr('dy','0.35em').attr('text-anchor','end').text(r=>r.trigger);
+    const bh = y.bandwidth()/2;
+    const g = svg.append('g').selectAll('g').data(rows).join('g');
+    g.append('rect').attr('x',m.l).attr('y',r=>y(r.trigger)).attr('height',bh-1).attr('width',r=>x(r.kompetitor)-m.l).style('fill','var(--cds-chart-muted)');
+    g.append('rect').attr('x',m.l).attr('y',r=>y(r.trigger)+bh).attr('height',bh-1).attr('width',r=>Math.max(1,x(r.no_code)-m.l)).style('fill',dash.colors[0]);
+    g.append('text').attr('class','vl').attr('x',r=>x(r.kompetitor)+4).attr('y',r=>y(r.trigger)+bh/2).attr('dy','0.35em').text(r=>F.pct(r.kompetitor));
+    g.append('text').attr('class','vl').attr('x',r=>x(r.no_code)+4).attr('y',r=>y(r.trigger)+bh*1.5).attr('dy','0.35em').text(r=>F.pct(r.no_code));
+  });
+
+  // video table with brand picker (local)
+  let pick = '';
+  dash.draw('brand-pick', sel => {
+    sel.replaceChildren(new Option('Semua brand',''), ...F.ORDER.map(b=>new Option(b,b)));
+    sel.value = pick;
+    sel.onchange = () => { pick = sel.value; dash.draw('video-table'); };
+  });
+  const safeUrl = u => /^https?:\/\//.test(u||'') ? u : null;
+  dash.draw('video-table', tb => {
+    const s = dash.data('videos');
+    tb.replaceChildren();
+    if (s.status==='error') { const td=tb.insertRow().insertCell(); td.colSpan=16; td.className='err'; td.textContent='Data gagal dimuat.'; return; }
+    if (s.status!=='ok') return;
+    const n = F.num;
+    const cols = [['brand',v=>v],['rank',v=>v],['creator',v=>v],['angle',v=>v],['publish_date',v=>v],['views_30d',v=>F.n(n(v))],['items_30d',v=>F.n(n(v))],['revenue_30d',v=>F.rp(n(v))],['growth_rate',v=>F.sgn(n(v))],['market_share',v=>F.pct1(n(v))],['avg_unit_price',v=>F.rp(n(v))],['ad_revenue_ratio',v=>F.pct(n(v))],['ad_view_ratio',v=>F.pct(n(v))],['ad_spend_30d',v=>F.rp(n(v))],['roas_30d',v=>F.dec(n(v))]];
+    for (const r of s.data.filter(r=>!pick || r.brand===pick)) {
+      const tr = tb.insertRow(); if (r.brand==='No Code') tr.className='nc';
+      cols.forEach(([k,f],i) => { const td=tr.insertCell(); td.textContent=f(r[k]); if(i===1||i>=5) td.className='n'; });
+      const td = tr.insertCell(); const u = safeUrl(r.kalodata_url), t = safeUrl(r.tiktok_url);
+      if (t) { const a=document.createElement('a'); a.href=t; a.target='_blank'; a.rel='noopener'; a.textContent='TikTok'; td.append(a, ' · '); }
+      if (u) { const a=document.createElement('a'); a.href=u; a.target='_blank'; a.rel='noopener'; a.textContent='Kalodata'; td.append(a); }
+      tr.dataset.key = encodeURIComponent(r.kalodata_url);
+    }
+  });
+
+  dash.draw('hook-table', tb => {
+    const s = dash.data('hooks');
+    tb.replaceChildren();
+    if (s.status==='error') { const td=tb.insertRow().insertCell(); td.colSpan=5; td.className='err'; td.textContent='Data gagal dimuat.'; return; }
+    if (s.status!=='ok') return;
+    for (const r of s.data) {
+      const tr = tb.insertRow(); if (r.brand==='No Code') tr.className='nc';
+      [r.brand, r.creator, F.n(F.num(r.items_30d)), r.hook_3s, r.why].forEach((v,i) => { const td=tr.insertCell(); td.textContent=v; if(i===2) td.className='n'; if(i>=3) td.style.minWidth='220px'; });
+      tr.dataset.key = encodeURIComponent(r.kalodata_url);
+    }
+  });
+})();
+</script>
